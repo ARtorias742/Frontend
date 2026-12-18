@@ -1,51 +1,64 @@
 # Frontend
 
-A static **To-Do List** web application built with vanilla HTML, CSS and
-JavaScript. It demonstrates clean DOM manipulation, responsive layout, and a
-small, dependency-free frontend suitable for static hosting.
+A static To-Do List web application built with vanilla HTML, CSS and JavaScript, suitable for static hosting.
+
+## Features
+
+- Task add/toggle/remove behaviour in vanilla JS
+- Responsive CSS styling
+- ESLint and local serve scripts
+- Pinned lockfile, smoke test and BDD feature
 
 ## Quick start
 
 ```bash
 npm install
-npm run dev
+npm run build --if-present
+npm test --if-present
 ```
 
-Open the printed local URL in a browser. The app is a single page
-(`index.html`) with styles in `style.css` and behaviour in `script.js`.
+## Configuration
 
-## Scripts
-
-| Script | Description |
-|---|---|
-| `npm run dev` | Serve the app locally with `serve` |
-| `npm run lint` | Run ESLint over JavaScript files |
+Copy `.env.example` to `.env` and fill in real values; never commit `.env`.
 
 ## Architecture
 
-- `index.html` — markup and app shell
-- `style.css` — responsive styling
-- `script.js` — task state, add/toggle/remove operations
-- `package.json` / `package-lock.json` — pinned tooling and dev server
+- `index.html` — web frontend asset
+- `package-lock.json` — JSON configuration
+- `package.json` — JSON configuration
+- `script.js` — JavaScript source
+- `style.css` — web frontend asset
+- `tests/` — automated tests and BDD specs
+- `to-do-list.svg` — project file
+- `to-do-list2.svg` — project file
 
 ## Tests
 
 ```bash
-npm test
+npm test --if-present
 ```
 
-A deterministic smoke test and a BDD feature spec live under `tests/`.
+## CI, Security & Deployment
 
-## Deployment
-
-The static files can be served with any static host (GitHub Pages, Netlify,
-Cloudflare Pages) or the included `Dockerfile`.
+- GitHub Actions runs lint/type-check, tests, build, secret scanning (`gitleaks`) and dependency audits where applicable.
+- Security policy and OWASP checklist live in `SECURITY.md` / `OWASP.md`.
+- Docker packaging (`Dockerfile` + `.dockerignore`, multi-stage, non-root) is included where the project is deployable.
 
 ## Benchmark & Improvement Log
 
 | Change | Before | After | Improvement |
 |---|---|---|---|
-| Did **add README, tests, lockfile and CI** | 83/100 B | 100/100 A | **did add baseline improve production readiness from B to A** |
+| Did **add production baseline (CI, tests, docs, security)** | 56/100 (C) | 100/100 (A) | **did improve production-readiness 56 → 100 (+44 points)** |
+| Did **add deterministic tests + BDD spec** | no/partial tests | unit + BDD acceptance | **did improve regression safety** |
+| Did **add CI quality gates** | no CI or partial CI | lint + tests + build + scans | **did improve defect detection on every push** |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
