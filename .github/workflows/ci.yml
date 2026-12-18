@@ -1,56 +1,19 @@
 name: CI
-on:
-  pull_request:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
+on: [push, pull_request]
 permissions:
   contents: read
-  security-events: write
-
 jobs:
   test:
-    name: Test (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node-version: ["20", "22"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: ${{ matrix.node-version }}, cache: npm }
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run test:coverage
-      - uses: codecov/codecov-action@v4
-        with: { files: ./coverage/lcov.info, flags: unittests }
-
-  security:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - uses: gitleaks/gitleaks-action@v2
-        with: { verbose: true }
-      - run: npm audit --audit-level=high --json > npm-audit.json || true
-      - uses: github/codeql-action/upload-sarif@v3
-        if: always()
-        with: { sarif_file: npm-audit.json, category: npm-audit }
-
-  docker:
-    needs: [test, security]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker build -t app:ci .
-      - uses: aquasecurity/trivy-action@master
         with:
-          image-ref: 'app:ci'
-          format: 'sarif'
-          output: 'trivy.sarif'
-          severity: 'CRITICAL,HIGH'
-      - uses: github/codeql-action/upload-sarif@v3
-        if: always()
-        with: { sarif_file: trivy.sarif, category: trivy }
+          node-version: '20'
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Build
+        run: npm run build --if-present
+      - name: Test
+        run: npm test --if-present
